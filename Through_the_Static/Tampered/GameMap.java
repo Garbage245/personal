@@ -131,16 +131,16 @@ public class GameMap{
         Room right = null;
         String desc = null;
         String[] possibleDesc = {
-                                "desc0",
-                                "desc1", 
-                                "desc2",
-                                "desc3",
-                                "desc4",
-                                "desc5",
-                                "desc6",
-                                "desc7",
-                                "desc8",
-                                "desc9"
+                                "there are trees for as far as you can see.",
+                                "all you can see are trees. or so that is what you think.", 
+                                "are the things i tell you truly here in front of you?",
+                                "you saw a figure. it is only a tree.",
+                                "you thought you saw something stare at you in the distance, but only for a moment.",
+                                "is this what you want to do, rabbit?",
+                                "do you know who you are?",
+                                "if i told you this was not a forest, would you believe me?",
+                                "the forest stretches on and on. is this even a forest?",
+                                "you cannot see the end of the forest. how does this make you feel?"
         };
         String[] possibleStaticDesc = {};
         
