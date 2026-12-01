@@ -1,22 +1,10 @@
 import java.util.Stack;
 import java.util.ArrayList;
-
-/**
- * Represents the game's map and manages the player's movement between rooms.
- * The map contains 81 rooms arranged in a 9-by-9 grid, with the player
- * starting in the center room. Eight rooms are randomly assigned pages.
- */
 public class GameMap{
     Room currentRoom;
     Stack<Room> previousRoom = new Stack<>();
     Room[] roomList = new Room[81];
 
-    /**
-     * Creates the game map, connects the rooms, assigns room descriptions,
-     * places the player in the starting room, and assigns eight pages.
-     *
-     * @param stats the game statistics used to create the starting description
-     */
     public GameMap(GameStats stats){
         for (int i = 0; i < 81 ; i++){
             roomList[i] = new Room();
@@ -45,10 +33,6 @@ public class GameMap{
         assignPage();
     }
 
-    /**
-     * Moves the player into the room directly forward, if one exists.
-     * The current room is saved so the player can return to it.
-     */
     public void forward(){
         if (currentRoom.forward != null){
             previousRoom.push(currentRoom);
@@ -59,10 +43,6 @@ public class GameMap{
         }
     }
     
-    /**
-     * Moves the player into the room directly backward, if one exists.
-     * The current room is saved so the player can return to it.
-     */
     public void backward(){
         if (currentRoom.backward != null){
             previousRoom.push(currentRoom);
@@ -73,10 +53,6 @@ public class GameMap{
         }
     }
     
-    /**
-     * Moves the player into the room directly to the left, if one exists.
-     * The current room is saved so the player can return to it.
-     */
     public void left(){
         if (currentRoom.left != null){
             previousRoom.push(currentRoom);
@@ -87,10 +63,6 @@ public class GameMap{
         }
     }
 
-    /**
-     * Moves the player into the room directly to the right, if one exists.
-     * The current room is saved so the player can return to it.
-     */
     public void right(){
         if (currentRoom.right != null){
             previousRoom.push(currentRoom);
@@ -101,23 +73,10 @@ public class GameMap{
         }
     }
 
-    /**
-     * Returns the player to the previously visited room.
-     *
-     * @throws java.util.EmptyStackException if there is no previous room
-     */
     public void previous(){
         currentRoom = previousRoom.pop();
     }
 
-    /**
-     * Displays the current room's description or prompts the player to
-     * collect a page if the current room contains one.
-     *
-     * @param stats the current game statistics
-     * @param pages the collection of pages available in the game
-     * @param rabbit the player interaction handler
-     */
     public void roomDesc(GameStats stats, Pages pages, Rabbit rabbit){
         if (currentRoom.desc.equals("page")){
             rabbit.collectPrompt(this, stats, pages);
@@ -132,10 +91,6 @@ public class GameMap{
         }
     }
 
-    /**
-     * Randomly assigns eight different rooms to contain pages.
-     * The starting room is excluded from page placement.
-     */
     public void assignPage(){
         ArrayList<Integer> array = new ArrayList<>();
         while (array.size() != 8){
@@ -151,19 +106,10 @@ public class GameMap{
         }
     }
 
-    /**
-     * Changes the current room's description after its page is collected.
-     */
     public void removePageDesc(){
         currentRoom.desc = "there is no longer a page here.";
     }
 
-    /**
-     * Creates the description displayed when the player is in the starting room.
-     *
-     * @param stats the current game statistics
-     * @return the starting-room message, including the number of pages collected
-     */
     public String getSpawnDesc(GameStats stats){
         // return number of pages
         if (stats.steps != 0){
@@ -177,10 +123,6 @@ public class GameMap{
         }
     }
 
-    /**
-     * Represents an individual room and its connections to neighboring rooms.
-     * Each room also stores a description that may indicate a page is present.
-     */
     private class Room{
         Room forward = null;
         Room backward = null;
@@ -188,21 +130,18 @@ public class GameMap{
         Room right = null;
         String desc = null;
         String[] possibleDesc = {
-                                "desc0",
-                                "desc1", 
-                                "desc2",
-                                "desc3",
-                                "desc4",
-                                "desc5",
-                                "desc6",
-                                "desc7",
-                                "desc8",
-                                "desc9"
+                                "there are trees for as far as you can see.",
+                                "all you can see are trees. or so that is what you think.", 
+                                "are the things i tell you truly here in front of you?",
+                                "you saw a figure. it is only a tree.",
+                                "you thought you saw something stare at you in the distance, but only for a moment.",
+                                "is this what you want to do, rabbit?",
+                                "do you know who you are?",
+                                "if i told you this was not a forest, would you believe me?",
+                                "the forest stretches on and on. is this even a forest?",
+                                "you cannot see the end of the forest. how does this make you feel?"
         };
         
-        /**
-         * Randomly selects and assigns one of the available room descriptions.
-         */
         public void assignDesc(){
             desc = possibleDesc[(int)(Math.random()*10)];
         }
