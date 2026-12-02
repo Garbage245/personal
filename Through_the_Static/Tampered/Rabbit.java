@@ -36,9 +36,16 @@ public class Rabbit{
             System.out.println("======================================================================================");
         }
         else if (input.toUpperCase().equals("P") || input.toUpperCase().equals("PREVIOUS")){
-            map.previous();
-            stats.steps += 1;
-            System.out.println("======================================================================================");
+            if (stats.steps == 0){
+                System.out.println("======================================================================================");
+                System.out.println("how can you return to a room you have never been to, rabbit?");
+                actionPrompt(map, stats);
+            }
+            else{
+                map.previous();
+                stats.steps += 1;
+                System.out.println("======================================================================================");
+            }
         }
     }
 
