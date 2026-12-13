@@ -38,11 +38,12 @@ public class GameMap{
                     // vessel room
                     // pick from two dialogue options
                 }
-                else if (stats.chosenProxy != null){
-                    roomList[stats.chosenProxy.proxyNumber].assignSpecial("proxy");
-                }
                 else{
                     roomList[i].assignDesc();
+                }
+
+                if (stats.chosenProxy != null){
+                    roomList[stats.chosenProxy.roomNum].assignSpecial("proxy");
                 }
                 
             }
@@ -72,7 +73,80 @@ public class GameMap{
                     if (i == 4){
                         roomList[i].assignSpecial("lighter");
                     }
+                    if (i == 77 || i == 33 || i == 22 || i == 54 || i == 48){
+                        // zeroRoom, vanityRoom, arkRoom, graveRoom, florisRoom
+                        // skip these rooms, the proxyDesc array will be used in the block after
+                        continue;
+                    }
+                    else{
+                        // assign desc using array and assignSpecial()
+                        // use math.rand  * array.length to randomly pick
+                        // make conditions that pick the corresponding proxy
+                        if (stats.chosenProxy.name.equals("Zero")){
+                            roomList[i].assignSpecial(
+                                stats.chosenProxy.zeroDesc[0][(int)(Math.random()*stats.chosenProxy.zeroDesc[0].length)]
+                            );
+                        }
+                        else if (stats.chosenProxy.name.equals("Vanity, Angel of Static")){
+                            roomList[i].assignSpecial(
+                                stats.chosenProxy.vanityDesc[0][(int)(Math.random()*stats.chosenProxy.vanityDesc[0].length)]
+                            );
+                        }
+                        else if (stats.chosenProxy.name.equals("Ark")){
+                            roomList[i].assignSpecial(
+                                stats.chosenProxy.arkDesc[0][(int)(Math.random()*stats.chosenProxy.arkDesc[0].length)]
+                            );
+                        }
+                        else if (stats.chosenProxy.name.equals("Gravedigger")){
+                            roomList[i].assignSpecial(
+                                stats.chosenProxy.graveDesc[0][(int)(Math.random()*stats.chosenProxy.graveDesc[0].length)]
+                            );
+                        }
+                        
+                    }
+                    
                 }
+                // assign specific room desc based on chosenProxy.name
+                // assign proxy rooms and floris
+                if (stats.chosenProxy.name.equals("Zero")){
+                    roomList[77].assignSpecial(
+                        null
+                    );
+                    roomList[33].assignSpecial(
+                        null
+                    );
+                    roomList[22].assignSpecial(
+                        null
+                    );
+                    roomList[54].assignSpecial(
+                        null
+                    );
+                    roomList[48].assignSpecial(
+                        null
+                    );
+                }
+                else if (stats.chosenProxy.name.equals("Vanity, Angel of Static")){
+                    roomList[77].assignSpecial(null);
+                    roomList[33].assignSpecial(null);
+                    roomList[22].assignSpecial(null);
+                    roomList[54].assignSpecial(null);
+                    roomList[48].assignSpecial(null);
+                }
+                else if (stats.chosenProxy.name.equals("Ark")){
+                    roomList[77].assignSpecial(null);
+                    roomList[33].assignSpecial(null);
+                    roomList[22].assignSpecial(null);
+                    roomList[54].assignSpecial(null);
+                    roomList[48].assignSpecial(null);
+                }
+                else if (stats.chosenProxy.name.equals("Gravedigger")){
+                    roomList[77].assignSpecial(null);
+                    roomList[33].assignSpecial(null);
+                    roomList[22].assignSpecial(null);
+                    roomList[54].assignSpecial(null);
+                    roomList[48].assignSpecial(null);
+                }
+                
             }
         }
     }
@@ -123,26 +197,30 @@ public class GameMap{
 
     public void roomDesc(GameStats stats, Pages pages, Rabbit rabbit){
         // has lighter boolean?
-        
-        // add proxy conditional
-        // add ligther conditional
-            // return player to normal map. they cannot re-enter the static
-        // ask if player wants to burn the page, then ask if they will collect 
-        if (currentRoom.desc.equals("page")){
-        // if currentRoom.desc.equals("page") && !(inventory contains "lighter")
-            rabbit.collectPrompt(this, stats, pages);
-        }
-        // if currentRoom.desc.equals("page") && inventory contains "lighter"
-            // if player burns a page, change all empty room descs to hell dialogue
-        // if currentRoom.desc.equals("proxy"), print proxy dialogue and prompt
-            // proxy prompt is a one time question
-        else if (currentRoom.equals(roomList[40])){
-            currentRoom.desc = getSpawnDesc(stats);
-            System.out.println(currentRoom.desc);
+        if (stats.currentMap.mapType == 0){
+                if (currentRoom.desc.equals("page")){
+            // if currentRoom.desc.equals("page") && !(inventory contains "lighter")
+                rabbit.collectPrompt(this, stats, pages);
+            }
+            // if currentRoom.desc.equals("page") && inventory contains "lighter"
+                // if player burns a page, change all empty room descs to hell dialogue
+            // if currentRoom.desc.equals("proxy"), print proxy dialogue and prompt
+                // proxy prompt is a one time question
+            else if (currentRoom.equals(roomList[40])){
+                currentRoom.desc = getSpawnDesc(stats);
+                System.out.println(currentRoom.desc);
 
+            }
+            else{
+                System.out.println(currentRoom.desc);
+            }
         }
-        else{
-            System.out.println(currentRoom.desc);
+        else if (stats.currentMap.mapType == 1){
+            // add proxy conditional
+                // ask if player wants to burn the page, then ask if they will collect 
+                // return player to normal map. they cannot re-enter the static
+            // add ligther conditional
+            // else print generic staticRoomDesc
         }
     }
 

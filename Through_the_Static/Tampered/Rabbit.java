@@ -5,6 +5,7 @@ public class Rabbit{
 
     // add proxy specific dialogue. ugh. maybe make an array of size 3 arrays. each size 3 array holds the prompt dialogue and
     // is picked based on currentMap.mapType
+    // add this last.
     public void actionPrompt(GameMap map, GameStats stats){
         System.out.println("where will you go:\n (F)orward\n (B)ackward\n (L)eft\n (R)ight\n (P)revious");
         System.out.println("======================================================================================");
@@ -52,8 +53,9 @@ public class Rabbit{
     }
 
     // might have to make this a generic "do thing? Y/N" prompter
+    // collectItem?
     public void collectPrompt(GameMap map, GameStats stats, Pages pages){
-        // "there is a " + currentRoom.desc + "here. will you collect it Y/N"
+        // "there is a " + currentRoom.desc + " here. will you collect it Y/N"
         System.out.println("there is a page here. will you collect it? Y/N");
         String input = helpy.nextLine();
         while (!(input.toUpperCase().equals("Y") || input.toUpperCase().equals("N"))){
@@ -79,7 +81,8 @@ public class Rabbit{
     }
 
     // for yes or no quesitons?
-    public char genericPrompt(){
-        return 'N';
+    public String genericPrompt(){
+        String answer = helpy.nextLine();
+        return answer;
     }
 }
