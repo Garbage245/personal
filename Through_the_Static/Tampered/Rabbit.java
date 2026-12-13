@@ -3,6 +3,8 @@ public class Rabbit{
     Scanner helpy = new Scanner(System.in);
     // code player actions and prompts
 
+    // add proxy specific dialogue. ugh. maybe make an array of size 3 arrays. each size 3 array holds the prompt dialogue and
+    // is picked based on currentMap.mapType
     public void actionPrompt(GameMap map, GameStats stats){
         System.out.println("where will you go:\n (F)orward\n (B)ackward\n (L)eft\n (R)ight\n (P)revious");
         System.out.println("======================================================================================");
@@ -36,7 +38,7 @@ public class Rabbit{
             System.out.println("======================================================================================");
         }
         else if (input.toUpperCase().equals("P") || input.toUpperCase().equals("PREVIOUS")){
-            if (stats.steps == 0){
+            if (map.previousRoom.empty()){
                 System.out.println("======================================================================================");
                 System.out.println("how can you return to a room you have never been to, rabbit?");
                 actionPrompt(map, stats);
@@ -49,24 +51,35 @@ public class Rabbit{
         }
     }
 
+    // might have to make this a generic "do thing? Y/N" prompter
     public void collectPrompt(GameMap map, GameStats stats, Pages pages){
+        // "there is a " + currentRoom.desc + "here. will you collect it Y/N"
         System.out.println("there is a page here. will you collect it? Y/N");
         String input = helpy.nextLine();
-        if (!(input.toUpperCase().equals("Y") || input.toUpperCase().equals("N"))){
-            //
+        while (!(input.toUpperCase().equals("Y") || input.toUpperCase().equals("N"))){
+            System.out.println("care to try answering again, rabbit?");
+            input = helpy.nextLine();
         }
         if (input.toUpperCase().equals("Y")){
             // change description
             map.removePageDesc();
+            // removeItemDesc();
             pages.getPage(stats);
             System.out.println("======================================================================================");
+            map.roomDesc(stats, pages, this);
             actionPrompt(map, stats);
         }
         else if (input.toUpperCase().equals("N")){
+            // "there is still a " + currentRoom.desc + "here, but you do not want it."
             System.out.println("there is still a page here, but you do not want it.");
             System.out.println("======================================================================================");
             actionPrompt(map, stats);
             
         }
+    }
+
+    // for yes or no quesitons?
+    public char genericPrompt(){
+        return 'N';
     }
 }

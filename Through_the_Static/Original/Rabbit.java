@@ -51,14 +51,16 @@ public class Rabbit{
     public void collectPrompt(GameMap map, GameStats stats, Pages pages){
         System.out.println("there is a page here. will you collect it? Y/N");
         String input = helpy.nextLine();
-        if (!(input.toUpperCase().equals("Y") || input.toUpperCase().equals("N"))){
-            //
+        while (!(input.toUpperCase().equals("Y") || input.toUpperCase().equals("N"))){
+            System.out.println("care to try answering again, rabbit?");
+            input = helpy.nextLine();
         }
         if (input.toUpperCase().equals("Y")){
             // change description
             map.removePageDesc();
             pages.getPage(stats);
             System.out.println("======================================================================================");
+            map.roomDesc(stats, pages, this);
             actionPrompt(map, stats);
         }
         else if (input.toUpperCase().equals("N")){

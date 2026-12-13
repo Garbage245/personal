@@ -3,10 +3,12 @@ public class GameMap{
     Room currentRoom;
     Stack<Room> previousRoom = new Stack<>();
     Room[] roomList = new Room[81];
+    int mapType;
 
     // maybe the static spawns based on which proxy is there? cuz if there's no proxy how will it
     // pick descriptions?
-    public GameMap(GameStats stats, int mapType){
+    public GameMap(GameStats stats, int type){
+        mapType = type;
         if (mapType == 0){
             for (int i = 0; i < 81 ; i++){
             roomList[i] = new Room();
@@ -28,19 +30,49 @@ public class GameMap{
                 if (i == 40){
                     roomList[i].desc = getSpawnDesc(stats);
                 }
-                else if (i == 3 || i == 9 || i == 43 || i == 62 || i == 66 || i == 72){
+                else if (i == 3 || i == 9 || i == 17 ||  i == 43 || i == 56 || i == 62 || i == 66 || i == 72){
                     // set all page rooms to have a page
-                    roomList[i].assignPage();
+                    roomList[i].assignSpecial("page");
+                }
+                else if (i == 1 && stats.rng == 1){
+                    // vessel room
+                    // pick from two dialogue options
+                }
+                else if (stats.chosenProxy != null){
+                    roomList[stats.chosenProxy.proxyNumber].assignSpecial("proxy");
                 }
                 else{
                     roomList[i].assignDesc();
                 }
+                
             }
         }
         else if (mapType == 1){
             if (stats.chosenProxy != null){
                 // make static map if a proxy was made
                 // if a proxy is made, change the corresponding forestMap and staticMap room desc
+                // add lighter to room 4
+                for (int i = 0; i < 81 ; i++){
+                roomList[i] = new Room();
+                }
+                for (int i = 0; i < 81 ; i++){
+                    if (i - 9 >= 0){
+                    roomList[i].forward = roomList[i-9];
+                    }
+                    if (i + 9 < 81){
+                        roomList[i].backward = roomList[i+9];
+                    }
+                    if (!(i % 9 == 0)){
+                        roomList[i].left = roomList[i-1];
+                    }
+                    if (!(i % 9 == 8)){
+                        roomList[i].right = roomList[i+1];
+                    }
+
+                    if (i == 4){
+                        roomList[i].assignSpecial("lighter");
+                    }
+                }
             }
         }
     }
@@ -90,11 +122,20 @@ public class GameMap{
     }
 
     public void roomDesc(GameStats stats, Pages pages, Rabbit rabbit){
+        // has lighter boolean?
+        
         // add proxy conditional
         // add ligther conditional
+            // return player to normal map. they cannot re-enter the static
+        // ask if player wants to burn the page, then ask if they will collect 
         if (currentRoom.desc.equals("page")){
+        // if currentRoom.desc.equals("page") && !(inventory contains "lighter")
             rabbit.collectPrompt(this, stats, pages);
         }
+        // if currentRoom.desc.equals("page") && inventory contains "lighter"
+            // if player burns a page, change all empty room descs to hell dialogue
+        // if currentRoom.desc.equals("proxy"), print proxy dialogue and prompt
+            // proxy prompt is a one time question
         else if (currentRoom.equals(roomList[40])){
             currentRoom.desc = getSpawnDesc(stats);
             System.out.println(currentRoom.desc);
@@ -110,6 +151,11 @@ public class GameMap{
     }
 
     // remove item? instead of removePageDesc
+    // say there is no longer [itemName] based on currentRoom.desc since the desc just says
+    // "page" or "lighter"
+    public void removeItemDesc(){
+        currentRoom.desc = "whatever you have found in this room has left with you. use it well. it is now your implement.";
+    }
 
     public String getSpawnDesc(GameStats stats){
         // return number of pages
@@ -142,14 +188,14 @@ public class GameMap{
                                 "the forest stretches on and on. is this even a forest?",
                                 "you cannot see the end of the forest. how does this make you feel?"
         };
-        String[] possibleStaticDesc = {};
+        String[] possibleHellDesc = {};
         
         public void assignDesc(){
             desc = possibleDesc[(int)(Math.random()*10)];
         }
 
-        public void assignPage(){
-            desc = "page";
+        public void assignSpecial(String input){
+            desc = input;
         }
     }
 }
