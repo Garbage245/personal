@@ -7,7 +7,7 @@ public class Rabbit{
     // is picked based on currentMap.mapType
     // add this last.
     public void actionPrompt(GameMap map, GameStats stats){
-        System.out.println("where will you go:\n (F)orward\n (B)ackward\n (L)eft\n (R)ight\n (P)revious");
+        System.out.println("where will you go?:\n (F)orward\n (B)ackward\n (L)eft\n (R)ight\n (P)revious");
         System.out.println("======================================================================================");
         String input = helpy.nextLine();
         if (!(input.toUpperCase().equals("F") || input.toUpperCase().equals("FORWARD") || input.toUpperCase().equals("B") ||
@@ -55,7 +55,7 @@ public class Rabbit{
     
     public void collectPrompt(GameMap map, GameStats stats, Pages pages){
         // "there is a " + map.getDesc() + " here. will you collect it Y/N"
-        System.out.println("there is a " + map.getDesc() + " here. will you collect it Y/N");
+        System.out.println("there is a " + map.getDesc() + " here. will you collect it? Y/N");
         String input = helpy.nextLine();
         while (!(input.toUpperCase().equals("Y") || input.toUpperCase().equals("N"))){
             System.out.println("care to try answering again, rabbit?");
