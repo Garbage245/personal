@@ -1,6 +1,5 @@
 
 import java.util.ArrayList;
-import java.util.Arrays;
 public class Proxy{
     // proxy actions in a room
     // maybe make a currentProxy variable
@@ -8,8 +7,7 @@ public class Proxy{
     // room description will be set to "proxy"
     String name;
     int roomNum;
-
-    ArrayList<String[]> test = new ArrayList<>();
+    ArrayList<String[]> proxyDesc = new ArrayList<>();
 
     // emptyRoom, zeroRoom, vanityRoom, arkRoom, graveRoom, florisRoom
     String[][] zeroDesc = {
@@ -83,23 +81,35 @@ public class Proxy{
         name = input;
         roomNum = num;
 
-        for (String[] desc : zeroDesc){
-            test.add(desc);
+        if (name.equals("Zero")){
+            for (String[] desc : zeroDesc){
+            proxyDesc.add(desc);
+            }
         }
-        System.out.println(test.get(0).length);
+        else if (name.equals("Vanity, Angel of Static")){
+            for (String[] desc : vanityDesc){
+            proxyDesc.add(desc);
+            }
+            // handle vanity's differing descs here?
+        }
+        else if (name.equals("Ark")){
+            for (String[] desc : arkDesc){
+            proxyDesc.add(desc);
+            }
+        }
+        else if (name.equals("Gravedigger")){
+            for (String[] desc : graveDesc){
+            proxyDesc.add(desc);
+            }
+        }
     }
 
-    // set things based on the name
-
-        // proxyDesc String array to hold everything?
-        // roomDesc()
+    // proxyDialogue()
 
 
-        // when in a proxy's static room, they will ask the player if they wish to leave
-            // zero's description for her room will have a gimmick. after the player either fails or succeeds, she will say
-            // a happy line or an upset line before prompting the player about leaving
+    // when in a proxy's static room, they will ask the player if they wish to leave
+        // zero's description for her room will have a gimmick. after the player either fails or succeeds, she will say
+        // a happy line or an upset line before prompting the player about leaving
 
-        // Angel of Static's room has 3 possible dialogue options (when chosenProxy is vanity)
-        // so her setRoomDesc will be determined by rng
-        // make hers String[][]
+    // Angel of Static's room has 3 possible dialogue options (when chosenProxy is vanity)
 }

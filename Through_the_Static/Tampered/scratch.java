@@ -1,10 +1,9 @@
 import java.util.ArrayList;
-import java.util.Arrays;
 public class scratch{
     static ArrayList<String[]> testerr = new ArrayList<>();
     static String[][] seliDesc = {
             // Empty Rooms
-            {"placeholder", "placeholder"},
+            {"placeholder1", "placeholder2"},
             // Zero's Room
             {"1"},
             // Vanity's Room
@@ -20,7 +19,7 @@ public class scratch{
         for (String[] thing : seliDesc){
             testerr.add(thing);
         }
-        System.out.println(testerr.get(0).length);
+        System.out.println(testerr.get(0)[(int)(Math.random()*testerr.get(0).length)]);
     }
         
 }

@@ -28,14 +28,4 @@ public class Pages{
         stats.inventory.put(slot, currentPage);
         stats.pagesCollected += 1;
     }
-
-    public int compare(Items alpha, Items beta, int num){
-        if (alpha.data.length() % num < beta.data.length() % num){
-            return -1;
-        }
-        if (alpha.data.length() % num > beta.data.length() % num){
-            return 1;
-        }
-        return 0;
-    }
 }

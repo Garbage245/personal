@@ -73,80 +73,41 @@ public class GameMap{
                     if (i == 4){
                         roomList[i].assignSpecial("lighter");
                     }
-                    if (i == 77 || i == 33 || i == 22 || i == 54 || i == 48){
-                        // zeroRoom, vanityRoom, arkRoom, graveRoom, florisRoom
-                        // skip these rooms, the proxyDesc array will be used in the block after
-                        continue;
+                    // zeroRoom, vanityRoom, arkRoom, graveRoom, florisRoom
+                    else if (i == 77){
+                        roomList[i].assignSpecial(
+                            stats.chosenProxy.proxyDesc.get(1)[0]
+                        );
                     }
+                    else if (i == 33){
+                        roomList[i].assignSpecial(
+                            stats.chosenProxy.proxyDesc.get(2)[0]
+                        );
+                    }
+                    else if (i == 22){
+                        roomList[i].assignSpecial(
+                            stats.chosenProxy.proxyDesc.get(3)[0]
+                        );
+                    }  
+                    else if (i == 54){
+                        roomList[i].assignSpecial(
+                            stats.chosenProxy.proxyDesc.get(4)[0]
+                        );
+                    }
+                    else if (i == 48){
+                        roomList[i].assignSpecial(
+                            stats.chosenProxy.proxyDesc.get(5)[0]
+                        );
+                    }
+                    
                     else{
                         // assign desc using array and assignSpecial()
                         // use math.rand  * array.length to randomly pick
-                        // make conditions that pick the corresponding proxy
-                        if (stats.chosenProxy.name.equals("Zero")){
-                            roomList[i].assignSpecial(
-                                stats.chosenProxy.zeroDesc[0][(int)(Math.random()*stats.chosenProxy.zeroDesc[0].length)]
-                            );
-                        }
-                        else if (stats.chosenProxy.name.equals("Vanity, Angel of Static")){
-                            roomList[i].assignSpecial(
-                                stats.chosenProxy.vanityDesc[0][(int)(Math.random()*stats.chosenProxy.vanityDesc[0].length)]
-                            );
-                        }
-                        else if (stats.chosenProxy.name.equals("Ark")){
-                            roomList[i].assignSpecial(
-                                stats.chosenProxy.arkDesc[0][(int)(Math.random()*stats.chosenProxy.arkDesc[0].length)]
-                            );
-                        }
-                        else if (stats.chosenProxy.name.equals("Gravedigger")){
-                            roomList[i].assignSpecial(
-                                stats.chosenProxy.graveDesc[0][(int)(Math.random()*stats.chosenProxy.graveDesc[0].length)]
-                            );
-                        }
-                        
+                        roomList[i].assignSpecial(
+                            stats.chosenProxy.proxyDesc.get(0)[(int)(Math.random()*stats.chosenProxy.proxyDesc.get(0).length)]
+                        ); 
                     }
-                    
                 }
-                // assign specific room desc based on chosenProxy.name
-                // assign proxy rooms and floris
-                if (stats.chosenProxy.name.equals("Zero")){
-                    roomList[77].assignSpecial(
-                        null
-                    );
-                    roomList[33].assignSpecial(
-                        null
-                    );
-                    roomList[22].assignSpecial(
-                        null
-                    );
-                    roomList[54].assignSpecial(
-                        null
-                    );
-                    roomList[48].assignSpecial(
-                        null
-                    );
-                }
-                else if (stats.chosenProxy.name.equals("Vanity, Angel of Static")){
-                    roomList[77].assignSpecial(null);
-                    roomList[33].assignSpecial(null);
-                    roomList[22].assignSpecial(null);
-                    roomList[54].assignSpecial(null);
-                    roomList[48].assignSpecial(null);
-                }
-                else if (stats.chosenProxy.name.equals("Ark")){
-                    roomList[77].assignSpecial(null);
-                    roomList[33].assignSpecial(null);
-                    roomList[22].assignSpecial(null);
-                    roomList[54].assignSpecial(null);
-                    roomList[48].assignSpecial(null);
-                }
-                else if (stats.chosenProxy.name.equals("Gravedigger")){
-                    roomList[77].assignSpecial(null);
-                    roomList[33].assignSpecial(null);
-                    roomList[22].assignSpecial(null);
-                    roomList[54].assignSpecial(null);
-                    roomList[48].assignSpecial(null);
-                }
-                
             }
         }
     }
