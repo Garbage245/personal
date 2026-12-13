@@ -37,16 +37,17 @@ public class GameMap{
                 else if (i == 1 && stats.rng == 1){
                     // vessel room
                     // pick from two dialogue options
+                    roomList[i].assignSpecial("vessel placeholder");
                 }
                 else{
                     roomList[i].assignDesc();
                 }
 
                 if (stats.chosenProxy != null){
-                    roomList[stats.chosenProxy.roomNum].assignSpecial("proxy");
+                    roomList[stats.chosenProxy.gameID].assignSpecial("proxy");
                 }
-                
             }
+            this.currentRoom = roomList[40];
         }
         else if (mapType == 1){
             if (stats.chosenProxy != null){
@@ -108,6 +109,7 @@ public class GameMap{
                         ); 
                     }
                 }
+                this.currentRoom = roomList[stats.chosenProxy.gameID];
             }
         }
     }
@@ -160,28 +162,40 @@ public class GameMap{
         // has lighter boolean?
         if (stats.currentMap.mapType == 0){
                 if (currentRoom.desc.equals("page")){
-            // if currentRoom.desc.equals("page") && !(inventory contains "lighter")
+                // if currentRoom.desc.equals("page") && !(inventory contains "lighter")
                 rabbit.collectPrompt(this, stats, pages);
-            }
-            // if currentRoom.desc.equals("page") && inventory contains "lighter"
-                // if player burns a page, change all empty room descs to hell dialogue
-            // if currentRoom.desc.equals("proxy"), print proxy dialogue and prompt
-                // proxy prompt is a one time question
-            else if (currentRoom.equals(roomList[40])){
-                currentRoom.desc = getSpawnDesc(stats);
-                System.out.println(currentRoom.desc);
+                pages.getPage(stats); // needs to be here if collectPrompt() is a universal thing
+                roomDesc(stats, pages, rabbit);
+                rabbit.actionPrompt(this, stats);
+                }
+                // if currentRoom.desc.equals("page") && inventory contains "lighter"
+                    // ask if player wants to burn the page, then ask if they will collect
+                    // if player burns a page, change all empty room descs to hell dialogue
+                else if (currentRoom.desc.equals("proxy")){
+                    // print proxy dialogue and prompt
+                    // proxy prompt is a one time question
+                }
+                else if (currentRoom.equals(roomList[40])){
+                    currentRoom.desc = getSpawnDesc(stats);
+                    System.out.println(currentRoom.desc);
 
-            }
-            else{
-                System.out.println(currentRoom.desc);
-            }
+                }
+                else{
+                    System.out.println(currentRoom.desc);
+                }
         }
         else if (stats.currentMap.mapType == 1){
-            // add proxy conditional
-                // ask if player wants to burn the page, then ask if they will collect 
-                // return player to normal map. they cannot re-enter the static
-            // add ligther conditional
-            // else print generic staticRoomDesc
+            if (currentRoom.equals(roomList[stats.chosenProxy.gameID])){
+                // give room description
+                // ask if player wishes to return
+                    // return player to normal map. they cannot re-enter the static
+            }
+            else if (currentRoom.desc.equals("lighter")){
+                // collectPrompt
+            }
+            else{
+                    System.out.println(currentRoom.desc);
+                }
         }
     }
 
@@ -207,6 +221,10 @@ public class GameMap{
         else{
             return "welcome, rabbit. i assume you already know what to do, so i shall leave you to it.";
         }
+    }
+
+    public String getDesc(){
+        return currentRoom.desc;
     }
 
     private class Room{

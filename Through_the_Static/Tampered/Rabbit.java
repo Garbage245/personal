@@ -52,11 +52,10 @@ public class Rabbit{
         }
     }
 
-    // might have to make this a generic "do thing? Y/N" prompter
-    // collectItem?
+    
     public void collectPrompt(GameMap map, GameStats stats, Pages pages){
-        // "there is a " + currentRoom.desc + " here. will you collect it Y/N"
-        System.out.println("there is a page here. will you collect it? Y/N");
+        // "there is a " + map.getDesc() + " here. will you collect it Y/N"
+        System.out.println("there is a " + map.getDesc() + " here. will you collect it Y/N");
         String input = helpy.nextLine();
         while (!(input.toUpperCase().equals("Y") || input.toUpperCase().equals("N"))){
             System.out.println("care to try answering again, rabbit?");
@@ -64,24 +63,25 @@ public class Rabbit{
         }
         if (input.toUpperCase().equals("Y")){
             // change description
-            map.removePageDesc();
-            // removeItemDesc();
-            pages.getPage(stats);
+            // map.removePageDesc();
+            map.removeItemDesc();
+            // pages.getPage(stats);
             System.out.println("======================================================================================");
-            map.roomDesc(stats, pages, this);
-            actionPrompt(map, stats);
+            // map.roomDesc(stats, pages, this);
+            // actionPrompt(map, stats);
         }
         else if (input.toUpperCase().equals("N")){
-            // "there is still a " + currentRoom.desc + "here, but you do not want it."
-            System.out.println("there is still a page here, but you do not want it.");
+            // "there is still a " + map.getDesc() + " here, but you do not want it."
+            System.out.println("there is still a " + map.getDesc() + " here, but you do not want it.");
             System.out.println("======================================================================================");
             actionPrompt(map, stats);
             
         }
     }
 
+    // generic "do thing? Y/N" prompter
     // for yes or no quesitons?
-    public String genericPrompt(){
+    public String answerPrompt(){
         String answer = helpy.nextLine();
         return answer;
     }

@@ -6,8 +6,9 @@ public class Proxy{
     // use current variable to determine which proxy gets made, if any are made
     // room description will be set to "proxy"
     String name;
-    int roomNum;
+    int gameID;
     ArrayList<String[]> proxyDesc = new ArrayList<>();
+    boolean staticEntry;
 
     // emptyRoom, zeroRoom, vanityRoom, arkRoom, graveRoom, florisRoom
     String[][] zeroDesc = {
@@ -79,7 +80,7 @@ public class Proxy{
 
     public Proxy(String input, int num){
         name = input;
-        roomNum = num;
+        gameID = num;
 
         if (name.equals("Zero")){
             for (String[] desc : zeroDesc){
