@@ -119,7 +119,8 @@ public class GameMap{
             return desc;
         }
         else{
-            return "welcome, rabbit. i assume you already know what to do, so i shall leave you to it.";
+            return "======================================================================================\n" +
+                    "welcome, rabbit. i assume you already know what to do, so i shall leave you to it.";
         }
     }
 

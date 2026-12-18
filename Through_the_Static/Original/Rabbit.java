@@ -11,8 +11,9 @@ public class Rabbit{
             input.toUpperCase().equals("R") || input.toUpperCase().equals("RIGHT") || input.toUpperCase().equals("P") ||
             input.toUpperCase().equals("PREVIOUS")))
         {
-            System.out.println("i cannot understand your response, dear friend.");
             System.out.println("======================================================================================");
+            System.out.println("i cannot understand your response, dear friend.");
+            actionPrompt(map, stats);
         }
         else if (input.toUpperCase().equals("F") || input.toUpperCase().equals("FORWARD")){
             map.forward();
@@ -49,7 +50,8 @@ public class Rabbit{
     }
 
     public void collectPrompt(GameMap map, GameStats stats, Pages pages){
-        System.out.println("there is a page here. will you collect it? Y/N?");
+        System.out.println("there is a page here.\n will you collect it?:\n(Y)es\n(N)o"
+                        + "======================================================================================");
         String input = helpy.nextLine();
         while (!(input.toUpperCase().equals("Y") || input.toUpperCase().equals("N"))){
             System.out.println("care to try answering again, rabbit?");
@@ -61,12 +63,11 @@ public class Rabbit{
             pages.getPage(stats);
             System.out.println("======================================================================================");
             map.roomDesc(stats, pages, this);
-            actionPrompt(map, stats);
         }
         else if (input.toUpperCase().equals("N")){
-            System.out.println("there is still a page here, but you do not want it.");
+            
             System.out.println("======================================================================================");
-            actionPrompt(map, stats);
+            System.out.println("there is still a page here, but you do not want it.");
             
         }
     }

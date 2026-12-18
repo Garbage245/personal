@@ -107,6 +107,7 @@ public class Proxy{
 
     // proxyDialogue()
 
+    // proxyPrompt?
 
     // when in a proxy's static room, they will ask the player if they wish to leave
         // zero's description for her room will have a gimmick. after the player either fails or succeeds, she will say

@@ -39,6 +39,10 @@ public class GameMap{
                     // pick from two dialogue options
                     roomList[i].assignSpecial("vessel placeholder");
                 }
+                else if (i == 67 && stats.rng == 67){
+                    // waterparks
+                    roomList[i].assignSpecial("she wore a sweater in summer weather");
+                }
                 else{
                     roomList[i].assignDesc();
                 }
@@ -114,42 +118,46 @@ public class GameMap{
         }
     }
 
-    public void forward(){
+    public void forward(GameStats stats, Rabbit player){
         if (currentRoom.forward != null){
             previousRoom.push(currentRoom);
             currentRoom = currentRoom.forward;
         }
         else{
+            System.out.println("======================================================================================");
             System.out.println("you reach your hand out to move forward.\nbut instead of another room, you touch a wall.");
         }
     }
     
-    public void backward(){
+    public void backward(GameStats stats, Rabbit player){
         if (currentRoom.backward != null){
             previousRoom.push(currentRoom);
             currentRoom = currentRoom.backward;
         }
         else{
+            System.out.println("======================================================================================");
             System.out.println("you reach your hand out to move forward.\nbut instead of another room, you touch a wall.");
         }
     }
     
-    public void left(){
+    public void left(GameStats stats, Rabbit player){
         if (currentRoom.left != null){
             previousRoom.push(currentRoom);
             currentRoom = currentRoom.left;
         }
         else{
+            System.out.println("======================================================================================");
             System.out.println("you reach your hand out to move forward.\nbut instead of another room, you touch a wall.");
         }
     }
 
-    public void right(){
+    public void right(GameStats stats, Rabbit player){
         if (currentRoom.right != null){
             previousRoom.push(currentRoom);
             currentRoom = currentRoom.right;
         }
         else{
+            System.out.println("======================================================================================");
             System.out.println("you reach your hand out to move forward.\nbut instead of another room, you touch a wall.");
         }
     }
@@ -159,18 +167,40 @@ public class GameMap{
     }
 
     public void roomDesc(GameStats stats, Pages pages, Rabbit rabbit){
-        // has lighter boolean?
         if (stats.currentMap.mapType == 0){
                 if (currentRoom.desc.equals("page")){
-                // if currentRoom.desc.equals("page") && !(inventory contains "lighter")
-                rabbit.collectPrompt(this, stats, pages);
-                pages.getPage(stats); // needs to be here if collectPrompt() is a universal thing
-                roomDesc(stats, pages, rabbit);
-                rabbit.actionPrompt(this, stats);
-                }
-                // if currentRoom.desc.equals("page") && inventory contains "lighter"
+                    // rabbit.collectPrompt(this, stats);
                     // ask if player wants to burn the page, then ask if they will collect
-                    // if player burns a page, change all empty room descs to hell dialogue
+                    System.out.println("there is a page here.");
+                    if (stats.hasLighter){
+                        System.out.println("you have the lighter.");
+                        System.out.println("--------------------------------------------------------------------------------------");
+                        System.out.println("will you burn it?:\n(Y)es\n(N)o");
+                        System.out.println("======================================================================================");
+                        if (rabbit.answerPrompt().equals("Y")){
+                            pages.burnPage(stats);
+                            System.out.println("======================================================================================");
+                            return;
+                        }
+                        else{
+                            System.out.println("======================================================================================");
+                            System.out.println("the page still remains.");
+                        }
+                    }
+                    System.out.println("--------------------------------------------------------------------------------------");
+                    System.out.println("will you collect it?:\n(Y)es\n(N)o");
+                    System.out.println("======================================================================================");
+                    if (rabbit.answerPrompt().equals("Y")){
+                        removeItemDesc();
+                        pages.getPage(stats);
+                        System.out.println("======================================================================================");
+                        roomDesc(stats, pages, rabbit);
+                    }
+                    else{
+                        System.out.println("======================================================================================\n"
+                                        + "there is still a page here, but you do not want it.");
+                    }
+                }
                 else if (currentRoom.desc.equals("proxy")){
                     // print proxy dialogue and prompt
                     // proxy prompt is a one time question
@@ -189,9 +219,24 @@ public class GameMap{
                 // give room description
                 // ask if player wishes to return
                     // return player to normal map. they cannot re-enter the static
+                // add the zero gimmick :3
             }
             else if (currentRoom.desc.equals("lighter")){
-                // collectPrompt
+                // rabbit.collectPrompt(this, stats);
+                System.out.println("--------------------------------------------------------------------------------------");
+                System.out.println("there is a lighter here.\n will you collect it?:\n(Y)es\n(N)o");
+                System.out.println("======================================================================================");
+                if (rabbit.answerPrompt().equals("Y")){
+                    stats.hasLighter = true;
+                    removeItemDesc();
+                    System.out.println("======================================================================================");
+                    roomDesc(stats, pages, rabbit);
+                }
+                else{
+                    System.out.println("======================================================================================\n"
+                                        + "there is still a lighter here, but you do not want it.");
+                }
+
             }
             else{
                     System.out.println(currentRoom.desc);
@@ -207,7 +252,7 @@ public class GameMap{
     // say there is no longer [itemName] based on currentRoom.desc since the desc just says
     // "page" or "lighter"
     public void removeItemDesc(){
-        currentRoom.desc = "whatever you have found in this room has left with you. use it well. it is now your implement.";
+        currentRoom.desc = "whatever you have found in this room has left with you.\nuse it well.\nit is now your implement.";
     }
 
     public String getSpawnDesc(GameStats stats){
@@ -219,7 +264,8 @@ public class GameMap{
             return desc;
         }
         else{
-            return "welcome, rabbit. i assume you already know what to do, so i shall leave you to it.";
+            return "======================================================================================\n"
+                    + "welcome, rabbit. i assume you already know what to do, so i shall leave you to it.";
         }
     }
 
@@ -245,7 +291,7 @@ public class GameMap{
                                 "the forest stretches on and on. is this even a forest?",
                                 "you cannot see the end of the forest. how does this make you feel?"
         };
-        String[] possibleHellDesc = {};
+        // String[] possibleHellDesc = {};
         
         public void assignDesc(){
             desc = possibleDesc[(int)(Math.random()*10)];
