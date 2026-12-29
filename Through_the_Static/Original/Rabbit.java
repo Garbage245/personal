@@ -50,8 +50,8 @@ public class Rabbit{
     }
 
     public void collectPrompt(GameMap map, GameStats stats, Pages pages){
-        System.out.println("there is a page here.\n will you collect it?:\n(Y)es\n(N)o"
-                        + "======================================================================================");
+        System.out.println("there is a page here.\n will you collect it?:\n(Y)es\n(N)o");
+        System.out.println("======================================================================================");
         String input = helpy.nextLine();
         while (!(input.toUpperCase().equals("Y") || input.toUpperCase().equals("N"))){
             System.out.println("care to try answering again, rabbit?");

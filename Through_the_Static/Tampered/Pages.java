@@ -5,8 +5,8 @@ public class Pages{
         new Page("OH, HEY, YOU FOUND ALL EIGHT PAGES."),
         new Page("LOOK AT YOU GO, RABBIT."),
         new Page("*GREAT* FUCKING JOB, REALLY."),
-        new Page("I’M SURPRISED YOU ACTUALLY COMPREHENDED BASIC INSTRUCTIONS."),
-        new Page("I’D SAY I’M IMPRESSED, BUT EVEN A STUNTED BABY COULD SOLVE THIS"),
+        new Page("I'M SURPRISED YOU ACTUALLY COMPREHENDED BASIC INSTRUCTIONS."),
+        new Page("I'D SAY I'M IMPRESSED, BUT EVEN A STUNTED BABY COULD SOLVE THIS"),
         new Page("THE STATIC AWAITS YOUR ANSWER TO ITS CALL."),
         new Page("*THEY* ARE WAITING FOR YOU."),
         new Page("ANYFUCKINGWAYS, CONTINUE ON YOUR SORRY PATH.")
@@ -33,9 +33,6 @@ public class Pages{
         stats.pageInventory.add(habitPages[currentPage]);
         stats.pagesCollected += 1;
         currentPage += 1;
-
-
-
     }
 
     public void burnPage(GameStats stats){
