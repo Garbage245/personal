@@ -20,6 +20,7 @@ public class Rabbit{
             map.forward();
             stats.steps += 1;
             System.out.println("======================================================================================");
+            
         }
         else if(input.toUpperCase().equals("B") || input.toUpperCase().equals("BACKWARD")){
             map.backward();
@@ -40,6 +41,11 @@ public class Rabbit{
             if (stats.steps == 0){
                 System.out.println("======================================================================================");
                 System.out.println("How can you return to a room you have never been to, rabbit?");
+                actionPrompt(map, stats);
+            }
+            else if (map.previousRoom.size() == 0){
+                System.out.println("======================================================================================");
+                System.out.println("You tried to return to the last place you visted, but you are already in it.");
                 actionPrompt(map, stats);
             }
             else{

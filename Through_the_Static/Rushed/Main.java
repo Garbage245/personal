@@ -4,9 +4,11 @@ public class Main{
         GameStats stats = new GameStats();
         GameMap map = new GameMap(stats);
         Rabbit rabbit = new Rabbit();
+        System.out.print("\033[2J");
         while (stats.pagesCollected + stats.pagesBurned != 8){
             map.roomDesc(stats, pages, rabbit);
             rabbit.actionPrompt(map, stats);
+            
         }
         System.out.println("And that's all 8 pages.\nYou did it, dear friend.\nPlease, read this message to the end.");
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");

@@ -52,8 +52,10 @@ public class GameMap{
         if (currentRoom.forward != null){
             previousRoom.push(currentRoom);
             currentRoom = currentRoom.forward;
+            System.out.print("\033[2J");
         }
         else{
+            System.out.print("\033[2J");
             System.out.println("======================================================================================");
             System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
         }
@@ -63,8 +65,10 @@ public class GameMap{
         if (currentRoom.backward != null){
             previousRoom.push(currentRoom);
             currentRoom = currentRoom.backward;
+            System.out.print("\033[2J");
         }
         else{
+            System.out.print("\033[2J");
             System.out.println("======================================================================================");
             System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
         }
@@ -74,8 +78,10 @@ public class GameMap{
         if (currentRoom.left != null){
             previousRoom.push(currentRoom);
             currentRoom = currentRoom.left;
+            System.out.print("\033[2J");
         }
         else{
+            System.out.print("\033[2J");
             System.out.println("======================================================================================");
             System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
         }
@@ -85,8 +91,10 @@ public class GameMap{
         if (currentRoom.right != null){
             previousRoom.push(currentRoom);
             currentRoom = currentRoom.right;
+            System.out.print("\033[2J");
         }
         else{
+            System.out.print("\033[2J");
             System.out.println("======================================================================================");
             System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
         }
@@ -94,6 +102,7 @@ public class GameMap{
 
     public void previous(){
         currentRoom = previousRoom.pop();
+        System.out.print("\033[2J");
     }
 
     public void roomDesc(GameStats stats, Pages pages, Rabbit rabbit){
