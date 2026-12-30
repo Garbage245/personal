@@ -54,6 +54,7 @@ public class GameMap{
             currentRoom = currentRoom.forward;
         }
         else{
+            System.out.println("======================================================================================");
             System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
         }
     }
@@ -64,6 +65,7 @@ public class GameMap{
             currentRoom = currentRoom.backward;
         }
         else{
+            System.out.println("======================================================================================");
             System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
         }
     }
@@ -74,6 +76,7 @@ public class GameMap{
             currentRoom = currentRoom.left;
         }
         else{
+            System.out.println("======================================================================================");
             System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
         }
     }
@@ -84,6 +87,7 @@ public class GameMap{
             currentRoom = currentRoom.right;
         }
         else{
+            System.out.println("======================================================================================");
             System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
         }
     }
@@ -98,7 +102,7 @@ public class GameMap{
             if (stats.hasLighter){
                 System.out.println("You have the lighter.");
                 System.out.println("--------------------------------------------------------------------------------------");
-                System.out.println("Will you burn it?\n(Y)ES\n(N)O");
+                System.out.println("Will you burn it?\n(Y)es\n(N)o");
                 System.out.println("======================================================================================");
                 if (rabbit.answerPrompt().equals("Y")){
                     pages.burnPage(stats);
@@ -111,7 +115,7 @@ public class GameMap{
                 }
             }
             System.out.println("--------------------------------------------------------------------------------------");
-            System.out.println("Will you collect it?\n(Y)ES\n(N)O");
+            System.out.println("Will you collect it?\n(Y)es\n(N)o");
             System.out.println("======================================================================================");
             if (rabbit.answerPrompt().equals("Y")){
                 removeItemDesc();
@@ -128,7 +132,7 @@ public class GameMap{
                 // System.out.println("--------------------------------------------------------------------------------------");
                 System.out.println("There is a lighter here.");
                 System.out.println("--------------------------------------------------------------------------------------");
-                System.out.println("Will you collect it?\n(Y)ES\n(N)O");
+                System.out.println("Will you collect it?\n(Y)es\n(N)o");
                 System.out.println("======================================================================================");
                 if (rabbit.answerPrompt().equals("Y")){
                     stats.hasLighter = true;
@@ -168,7 +172,7 @@ public class GameMap{
         }
         else{
             return "======================================================================================\n" +
-                    "Welcome, rabbit. Are you ready to play with me in the static?\nThere are 8 pages, so I hope we will not be here for ages.";
+                    "Welcome, rabbit.\nAre you ready to play with me in the static?\nThere are 8 pages, so I hope we will not be here for ages.";
         }
     }
 

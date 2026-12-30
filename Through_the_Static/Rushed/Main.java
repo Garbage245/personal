@@ -7,9 +7,6 @@ public class Main{
         while (stats.pagesCollected + stats.pagesBurned != 8){
             map.roomDesc(stats, pages, rabbit);
             rabbit.actionPrompt(map, stats);
-            for (int i = 1; i < 9; i++){
-                pages.burnPage(stats);
-            }
         }
         System.out.println("And that's all 8 pages.\nYou did it, dear friend.\nPlease, read this message to the end.");
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");

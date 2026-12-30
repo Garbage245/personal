@@ -13,6 +13,6 @@ public class GameStats{
         pagesCollected = 0;
         steps = 0;
         pagesBurned = 0;
-        hasLighter = true;
+        hasLighter = false;
     }
 }
