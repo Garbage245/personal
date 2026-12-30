@@ -19,7 +19,7 @@ public class Pages{
         new Page("i am pleased that you have made it to this point."),
         new Page("not many rabbits could do it."),
         new Page("the static awaits your answer to its call."),
-        new Page("*heaven* is waiting for you."),
+        new Page("*heaven* is waiting for you, and so am i."),
         new Page("do not waver on your path to salvation.")
     };
 

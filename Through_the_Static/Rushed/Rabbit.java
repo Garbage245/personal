@@ -4,7 +4,7 @@ public class Rabbit{
 
     public void actionPrompt(GameMap map, GameStats stats){
         System.out.println("--------------------------------------------------------------------------------------");
-        System.out.println("Where will you go, dear friend?\n (F)orward\n (B)ackward\n (L)eft\n (R)ight\n (P)revious");
+        System.out.println("Where will you go, dear friend?\n(F)orward\n(B)ackward\n(L)eft\n(R)ight\n(P)revious");
         System.out.println("======================================================================================");
         String input = helpy.nextLine();
         if (!(input.toUpperCase().equals("F") || input.toUpperCase().equals("FORWARD") || input.toUpperCase().equals("B") ||
