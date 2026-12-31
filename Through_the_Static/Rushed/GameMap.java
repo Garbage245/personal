@@ -211,6 +211,7 @@ public class GameMap{
             else{
                 System.out.println("It walked away and you did not get its name.");
             }
+            System.out.println("The vessel must've left this here.\nIt always goes 'Waterparks this' and 'Waterparks that.'\n Just carry on with your task.");
             roomList[67].assignDesc();
         }
         else{
