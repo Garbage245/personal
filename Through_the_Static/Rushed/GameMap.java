@@ -31,6 +31,22 @@ public class GameMap{
             else if (i == 4){
                 roomList[i].assignSpecial("lighter");
             }
+            else if (i == 22){
+                roomList[i].assignSpecial(
+                    "Oh no, It's just as I feared.\n"
+                    + "Ark is the owner of this room here.\n"
+                    + "Can we please just go into the next room and stay clear?\n"
+                    + "The one known as Ark is quite awfully weird."
+                );
+            }
+            else if (i == 33){
+                roomList[i].assignSpecial(
+                    "The angel lives here, did you know that?\n"
+                    + "She chose to manifest her room in the form of a theatre.\n"
+                    + "To be or not to be, that is the question.\n"
+                    + "Let us leave now before she finds us in this direction."
+                );
+            }
             else if (i == 48){
                 roomList[i].assignSpecial(
                     "Look alive, my friend, this is the nursery.\n"
@@ -39,6 +55,30 @@ public class GameMap{
                     + "It is sad to see them rot away without their beloved by their side.\n"
                     + "Oh and here is little Rosalie's dilapidated crib.\n"
                     + "I still remember the day Floris was tossed in here like it was yesterday."
+                );
+            }
+            else if (i == 54){
+                roomList[i].assignSpecial(
+                    "Gravedigger's room reeks of death and doom.\n"
+                    + "From the shovels to the tombs,\n"
+                    + "His demeanor always gave off such gloom.\n"
+                    + "Hurry now, before he digs a grave for us soon."
+                );
+            }
+            else if (i == 77){
+                roomList[i].assignSpecial(
+                    "This room belongs to dear Zero!\n"
+                    + "She's always been my favorite to watch.\n"
+                    + "I'm not so sure about the other sprites.\n"
+                    + "Don't tell them I said that or they'll hang me for life."
+                );
+            }
+            else if (i == 80){
+                roomList[i].assignSpecial(
+                        "Oh. It seems we have reached *his* cabin.\n"
+                        + "I would advise you not go inside in fear of what would happen.\n"
+                        + "His search for heaven has all but consumed him.\n"
+                        + "The air around him has always been quite grim."
                 );
             }
             else{
@@ -57,7 +97,7 @@ public class GameMap{
         else{
             System.out.print("\033[2J");
             System.out.println("======================================================================================");
-            System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
+            System.out.println("You move your hand in front of you.\nBut instead of another room, you touch a wall.");
         }
     }
     
@@ -70,7 +110,7 @@ public class GameMap{
         else{
             System.out.print("\033[2J");
             System.out.println("======================================================================================");
-            System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
+            System.out.println("You hold your hand out behind you.\nBut instead of another room, you touch a wall.");
         }
     }
     
@@ -83,7 +123,7 @@ public class GameMap{
         else{
             System.out.print("\033[2J");
             System.out.println("======================================================================================");
-            System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
+            System.out.println("You stretch your hand out to your left.\nBut instead of another room, you touch a wall.");
         }
     }
 
@@ -96,7 +136,7 @@ public class GameMap{
         else{
             System.out.print("\033[2J");
             System.out.println("======================================================================================");
-            System.out.println("You reach your hand out to move forward.\nBut instead of another room, you touch a wall.");
+            System.out.println("You stretch your hand out to your right.\nBut instead of another room, you touch a wall.");
         }
     }
 
@@ -200,8 +240,16 @@ public class GameMap{
                                 "Is this what you want to do, rabbit?",
                                 "Do you know who you are?",
                                 "If I told you this was not a forest, would you believe me?",
-                                "The forest stretches on and on. Is this even a forest?",
-                                "You cannot see the end of the forest.\nHow does this make you feel?"
+                                "The forest stretches on and on.\nIs this even a forest?",
+                                "You cannot see the end of the forest.\nHow does this make you feel?",
+                                "It has seen all of your actions.",
+                                "You hear a voice whisper to you:\n\"Why did you join these trials?\"",
+                                "Another sprite stares at you, its eyes hollow as if it witnessed something disturbing.",
+                                "The voices go on for as long as the trees do.",
+                                "You thought you saw something stare at you in the distance, but it's just Jeremy!",
+                                "The forest is listening to you.",
+                                "A voice calls to you:\n\"Are you on your way to heaven?\"",
+                                "Laughter fills the air around you, hehehe."
         };
         
         public void assignDesc(){
