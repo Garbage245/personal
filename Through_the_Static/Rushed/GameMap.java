@@ -173,7 +173,10 @@ public class GameMap{
                 removeItemDesc();
                 pages.getPage(stats);
                 System.out.println("======================================================================================");
-                roomDesc(stats, pages, rabbit);
+                if (stats.pagesCollected + stats.pagesBurned != 8){
+                    roomDesc(stats, pages, rabbit);
+                }
+                
             }
             else{
                 System.out.println("======================================================================================\n"
@@ -190,7 +193,9 @@ public class GameMap{
                     stats.hasLighter = true;
                     removeItemDesc();
                     System.out.println("======================================================================================");
-                    roomDesc(stats, pages, rabbit);
+                    if (stats.pagesCollected + stats.pagesBurned != 8){
+                        roomDesc(stats, pages, rabbit);
+                    }
                 }
                 else{
                     System.out.println("======================================================================================\n"
