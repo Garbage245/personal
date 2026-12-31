@@ -73,6 +73,9 @@ public class GameMap{
                     + "Don't tell them I said that or they'll hang me for life."
                 );
             }
+            else if (i == 67 && stats.rng % 2 == 0){
+                roomList[i].assignSpecial("parx");
+            }
             else if (i == 80){
                 roomList[i].assignSpecial(
                         "Oh. It seems we have reached *his* cabin.\n"
@@ -199,6 +202,16 @@ public class GameMap{
             currentRoom.desc = getSpawnDesc(stats);
             System.out.println(currentRoom.desc);
 
+        }
+        else if (currentRoom.desc.equals("parx")){
+            System.out.println("There is a sweater on the ground. it is funeral grey. Will you wear it?");
+            if (rabbit.answerPrompt().equals("Y")){
+                System.out.println("You don the sweater. Red and yellow threads begin to wrap around your ankle and you are suddenly yanked forwards. You are now being dragged by a car on a dark road. Wait, who's driving the car?");
+            }
+            else{
+                System.out.println("It walked away and you did not get its name.");
+            }
+            roomList[67].assignDesc();
         }
         else{
             System.out.println(currentRoom.desc);
